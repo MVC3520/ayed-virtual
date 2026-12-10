@@ -71,7 +71,8 @@ def _cloud_generate(model,messages,status):
  if not key: raise RuntimeError('Falta configurar GROQ_API_KEY en Secrets.')
  status('Consultando servicio externo…')
  try:
-  r=requests.post('https://api.groq.com/openai/v1/chat/completions',headers={'Authorization':'Bearer '+key},json={'model':model,'messages':messages,'temperature':0.15,'max_tokens':550},timeout=(10,90))
+  r=requests.post('https://api.groq.com/openai/v1/chat/completions',headers={'Authorization':'Bearer '+key},json={'model':model,'messages':messages,'temperature':0.15,'max_tokens':4096,
+        'reasoning_effort': 'low'},timeout=(10,90))
  except requests.RequestException: raise RuntimeError('Servicio externo no disponible.') from None
  if r.status_code==429: raise RuntimeError('Cuota temporal agotada. Intentá más tarde.')
  if not r.ok: raise RuntimeError(f'Servicio externo: HTTP {r.status_code}. Revisá clave y modelo.')
