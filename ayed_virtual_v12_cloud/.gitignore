@@ -1,0 +1,7 @@
+.streamlit/secrets.toml
+.env
+*.db
+*.db-*
+*.sqlite*
+__pycache__/
+reglas.json
