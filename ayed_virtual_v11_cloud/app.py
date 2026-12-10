@@ -157,7 +157,7 @@ with a:
     if tracking:
      with g.connect() as conn: conn.execute('INSERT INTO actividad(id,usuario,modalidad,tema,segundos,retenida) VALUES(?,?,?,?,?,?)',(uuid.uuid4().hex,user,mode,topic,time.perf_counter()-start,int(retained)))
     st.session_state.history.extend([{'role':'user','text':question},{'role':'assistant','text':answer,'sources':hits,'id':ident}]); st.rerun()
-   except Exception as e: status.empty(); st.error('No se pudo completar la consulta: '+str(e))
+   except Exception as ex: status.empty(); st.error('No se pudo completar la consulta: '+str(ex))
 
 with e:
  if teacher:
