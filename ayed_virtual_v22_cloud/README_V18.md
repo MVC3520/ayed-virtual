@@ -1,0 +1,4 @@
+# AyED Virtual V18.0
+Base V17. Final práctico: una consulta por clic, sin pausas ni reintentos automáticos Groq; timeout conexión 5 s, lectura 35 s (no plazo absoluto). Corrección bajo demanda. Selector de modelo. Patrón local principal para el perfil histórico de estaciones, condicionado a firmas y declarativa compatibles; revisar cobertura. Otros módulos usan IA. SVG local con desplazamiento y descarga. Conserva JSON de avance y ZIP final. No ejecuta código generado. No garantiza longitud fija pickle ni corrección lógica. No incluye exámenes. Exportación Word/PDF pendiente. Pruebas simuladas, no despliegue real.
+## Instalación
+Subir carpeta ayed_virtual_v18_cloud al repositorio, crear app Streamlit con main file ayed_virtual_v18_cloud/app.py y mismos Secrets privados de V17. No subir secretos. Mantener V17 y V12 como antecedentes. Probar examen histórico, nunca reservado sin autorización.
