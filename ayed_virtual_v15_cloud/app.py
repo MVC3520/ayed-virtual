@@ -9,8 +9,8 @@ try:
 except FileNotFoundError: pass
 cloud=os.getenv('AYED_BACKEND')=='groq'
 from motor import ROOT, URL, RULES, Index, revisar, validar, generate, requests
-st.set_page_config(page_title='AyED Virtual | V15.0 Cloud',page_icon='🎓',layout='wide')
-st.markdown('''<div style="background:#173653;color:white;padding:24px;border-radius:12px"><small>Universidad Tecnológica Nacional · Facultad Regional Rosario</small><h1 style="color:white;margin:0">AyED Virtual | V15.0 Cloud</h1>Ingeniería en Sistemas de Información · Algoritmos y Estructuras de Datos<br>Prototipo de investigación educativa</div>''',unsafe_allow_html=True)
+st.set_page_config(page_title='AyED Virtual | V15.1 Cloud',page_icon='🎓',layout='wide')
+st.markdown('''<div style="background:#173653;color:white;padding:24px;border-radius:12px"><small>Universidad Tecnológica Nacional · Facultad Regional Rosario</small><h1 style="color:white;margin:0">AyED Virtual | V15.1 Cloud</h1>Ingeniería en Sistemas de Información · Algoritmos y Estructuras de Datos<br>Prototipo de investigación educativa</div>''',unsafe_allow_html=True)
 @st.cache_resource
 def index(): return Index()
 if cloud: st.warning("Demostración: datos temporales. Usá cuentas ficticias. Las consultas y fragmentos de apuntes se envían a Groq; no ingreses datos personales ni confidenciales.")

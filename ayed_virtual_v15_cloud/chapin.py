@@ -82,13 +82,18 @@ def render(st,model,rules):
    st.session_state.v15_codes={}; st.session_state.final_result=None
   except Exception as e: st.error(str(e))
  p=st.session_state.v15_plan
- if p:
+ if p and not p.get('declarativa'):
+  if st.button('2. Generar declarativa y registros'):
+   try:
+    st.session_state.v15_plan=modular.declarative(model,statement,p,status.caption); st.rerun()
+   except Exception as e: st.error(str(e))
+ if p and p.get('declarativa'):
   st.code(p['declarativa'],language='python')
   codes=st.session_state.v15_codes
   st.progress(len(codes)/len(p['modulos']))
   st.caption(f'{len(codes)} de {len(p["modulos"])} módulos resueltos. Avances conservados en esta sesión.')
   pending=[m['firma'] for m in p['modulos'] if m['firma'] not in codes]
-  selected=st.selectbox('2. Módulo a resolver o regenerar',[m['firma'] for m in p['modulos']],index=next((i for i,m in enumerate(p['modulos']) if m['firma'] in pending),0))
+  selected=st.selectbox('3. Módulo a resolver o regenerar',[m['firma'] for m in p['modulos']],index=next((i for i,m in enumerate(p['modulos']) if m['firma'] in pending),0))
   m=next(m for m in p['modulos'] if m['firma']==selected)
   st.write(m['tarea'])
   if st.button('Resolver módulo seleccionado'):
@@ -104,7 +109,11 @@ def render(st,model,rules):
    except Exception as e: st.error(str(e))
   if selected in codes: st.code(codes[selected],language='python')
   st.download_button('Guardar avance JSON',json.dumps({'hash':fingerprint,'plan':p,'codes':codes},ensure_ascii=False,indent=2),'avance.json')
-  if len(codes)==len(p['modulos']) and st.button('3. Validar y unificar solucionario'):
+  if len(codes)==len(p['modulos']) and st.button('4. Generar pruebas y rúbrica'):
+   try:
+    p.update(modular.assessment(model,statement,p,status.caption)); st.success('Pruebas y rúbrica generadas')
+   except Exception as e: st.error(str(e))
+  if len(codes)==len(p['modulos']) and st.button('5. Validar y unificar solucionario'):
    try: st.session_state.final_result=modular.assemble(p,codes)
    except Exception as e: st.error(str(e))
  d=st.session_state.get('final_result')
