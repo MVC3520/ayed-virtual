@@ -1,0 +1,6 @@
+# AyED Virtual V20 Cloud
+Instalar como nueva app: ayed_virtual_v20_cloud/app.py. Usar secrets de V19, no publicarlos. Conservar V19. 
+
+Cambios: contrato derivado de declarativa, control de nombres globales y aridad, dependencias obligatorias (campo requiere en plan), detección heurística de ciclos, apertura/cierre centralizados, revalidación de cada módulo al unificar, origen de generación visible, clave del editor estable al generar rúbrica, diagramas con bloques try/except separados. Los patrones genéricos se pueden vincular en el plan con `"patron":{"tipo":"contador","archivo":"AF","campo":"codigo"}`. Tipos: contador, siguiente, secuencial, dicotomica (requiere además tam). Revisar que el archivo y campo sean correctos. No se ejecuta código de IA ni archivos pickle aportados por usuarios en el servidor.
+
+Pruebas locales: python -m unittest discover -v. Solo se ejecutan plantillas confiables con datos sintéticos. No se probó Groq ni Streamlit desplegado. Las pruebas de examen generadas son descriptivas. El contrato es heurístico y no garantiza terminación ni integridad. Pickle de longitud variable no permite acceso relativo seguro sin formato fijo; no usar archivos reales hasta resolver el formato. Procedimientos externos necesitan implementación real. La rúbrica sigue siendo propuesta. No se incluyen exámenes reservados.
