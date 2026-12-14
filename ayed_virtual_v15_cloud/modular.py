@@ -55,12 +55,23 @@ def code_text(value, field):
  except SyntaxError as e: raise Invalid(f'{field}: línea {e.lineno}: {e.msg}') from None
  return value
 
+def declarative_raw(model,statement,status):
+ return ask(model,'ETAPA DECLARATIVA. JSON {"declarativa":"codigo Python"}. Solo imports, clases y asignaciones globales. No incluir funciones de nivel superior, expresiones sueltas, if, for, while ni llamada principal. Inicializar arreglos dentro de clases o módulos cuando corresponda. No usar anotaciones de tipos innecesarias.\n'+statement,status)
+
+def check_declarative(value,d):
+ code=code_text(value,'Declarativa'); t=ast.parse(code)
+ errs=revisar(code,RULES)
+ for n in t.body:
+  if not isinstance(n,(ast.Import,ast.ImportFrom,ast.ClassDef,ast.Assign,ast.AnnAssign)):
+   errs.append(f'Línea {n.lineno}: {type(n).__name__} no permitido a nivel global: {ast.unparse(n)[:150]}')
+ try: compile(t,'<declarativa>','exec')
+ except (SyntaxError,ValueError) as e: errs.append(str(e))
+ if errs: raise Invalid('Declarativa inválida: '+ ' | '.join(errs))
+ return dict(d,declarativa=code)
+
 def declarative(model,statement,d,status):
- result=ask(model,'ETAPA DECLARATIVA. JSON {"declarativa":"imports, clases y variables globales Python, sin funciones de nivel superior ni llamada principal"}. El valor declarativa debe ser una única cadena JSON con saltos de línea escapados, no un objeto ni una lista. Solo declarativa, sin cuerpos de módulos.\n'+statement,status)
- candidate=dict(d,declarativa=code_text(result.get('declarativa') if isinstance(result,dict) else result,'Declarativa'))
- t=ast.parse(candidate['declarativa']); errs=revisar(candidate['declarativa'],RULES)
- if errs or any(not isinstance(n,(ast.Import,ast.ImportFrom,ast.ClassDef,ast.Assign,ast.AnnAssign)) for n in t.body): raise Invalid('Declarativa inválida: '+str(errs))
- return candidate
+ result=declarative_raw(model,statement,status)
+ return check_declarative(result.get('declarativa') if isinstance(result,dict) else result,d)
 
 def normalize_signature(value):
  if not isinstance(value,str): raise Invalid('Firma no textual')

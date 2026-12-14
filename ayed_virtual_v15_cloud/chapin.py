@@ -75,9 +75,11 @@ def render(st,model,rules):
  fingerprint=hashlib.sha256(statement.encode()).hexdigest()
  if st.session_state.get('v15_hash')!=fingerprint:
   st.session_state.pop('v154_editor',None)
+  st.session_state.pop('v155_decl',None)
+  st.session_state.pop('v155_raw',None)
   st.session_state.update(v15_hash=fingerprint,v15_plan=None,v15_draft=None,v15_codes={},final_result=None)
  status=st.empty()
- st.caption('Motor modular V15.4 · revisión docente del plan')
+ st.caption('Motor modular V15.5 · revisión docente del plan y declarativa')
  if st.button('1. Analizar examen y preparar plan'):
   try:
    raw=modular.plan(model,statement,status.caption)
@@ -97,16 +99,34 @@ def render(st,model,rules):
     old=st.session_state.v15_plan
     if old is None or old['modulos']!=candidate['modulos'] or old.get('supuestos')!=candidate.get('supuestos'):
      candidate['declarativa']=''; st.session_state.v15_plan=candidate
+     st.session_state.pop('v155_decl',None); st.session_state.pop('v155_raw',None)
      st.session_state.v15_codes={}; st.session_state.final_result=None
     st.session_state.v15_draft=edited
     st.rerun()
   except (ValueError,modular.Invalid) as e: st.warning(str(e))
  p=st.session_state.v15_plan
- if p and not p.get('declarativa'):
+ if p:
+  st.download_button('Guardar plan JSON',json.dumps(p,ensure_ascii=False,indent=2),'plan.json')
   if st.button('2. Generar declarativa y registros'):
    try:
-    st.session_state.v15_plan=modular.declarative(model,statement,p,status.caption); st.rerun()
+    raw=modular.declarative_raw(model,statement,status.caption)
+    st.session_state.v155_raw=raw
+    value=raw.get('declarativa') if isinstance(raw,dict) else raw
+    if isinstance(value,list) and all(isinstance(x,str) for x in value): value='\n'.join(value)
+    st.session_state.v155_decl=value if isinstance(value,str) else ''
    except Exception as e: st.error(str(e))
+  if 'v155_raw' in st.session_state:
+   with st.expander('Respuesta original de Groq'): st.json(st.session_state.v155_raw)
+  edited_decl=st.text_area('Declarativa editable (Python)',value=p.get('declarativa',''),height=300,key='v155_decl')
+  if edited_decl.strip():
+   try:
+    candidate=modular.check_declarative(edited_decl,p)
+    st.success('Declarativa válida estructuralmente. Revisá campos y tipos.')
+    if st.button('Aceptar declarativa revisada'):
+     if candidate['declarativa']!=p.get('declarativa'):
+      st.session_state.v15_plan=candidate; st.session_state.v15_codes={}; st.session_state.final_result=None
+     st.rerun()
+   except modular.Invalid as e: st.error(str(e))
  if p and p.get('declarativa'):
   st.code(p['declarativa'],language='python')
   codes=st.session_state.v15_codes
