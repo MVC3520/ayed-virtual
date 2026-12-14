@@ -74,13 +74,33 @@ def render(st,model,rules):
  import modular,hashlib
  fingerprint=hashlib.sha256(statement.encode()).hexdigest()
  if st.session_state.get('v15_hash')!=fingerprint:
-  st.session_state.update(v15_hash=fingerprint,v15_plan=None,v15_codes={},final_result=None)
+  st.session_state.pop('v154_editor',None)
+  st.session_state.update(v15_hash=fingerprint,v15_plan=None,v15_draft=None,v15_codes={},final_result=None)
  status=st.empty()
+ st.caption('Motor modular V15.4 · revisión docente del plan')
  if st.button('1. Analizar examen y preparar plan'):
   try:
-   st.session_state.v15_plan=modular.plan(model,statement,status.caption)
-   st.session_state.v15_codes={}; st.session_state.final_result=None
+   raw=modular.plan(model,statement,status.caption)
+   st.session_state.v15_draft=json.dumps(raw,ensure_ascii=False,indent=2)
+   st.session_state.pop('v154_editor',None)
   except Exception as e: st.error(str(e))
+ if st.session_state.get('v15_draft') is None and st.button('Crear plan manual sin consultar Groq'):
+  st.session_state.v15_draft=json.dumps({'modulos':[{'firma':'principal()','tarea':'Programa principal y menú'}],'supuestos':''},ensure_ascii=False,indent=2)
+  st.session_state.pop('v154_editor',None)
+ if st.session_state.get('v15_draft') is not None:
+  st.caption('Revisá nombres, parámetros y tareas. Cada opción y auxiliar necesario debe estar representado.')
+  edited=st.text_area('Plan editable (JSON)',value=st.session_state.v15_draft,height=350,key='v154_editor')
+  try:
+   candidate=modular.check_plan(json.loads(edited))
+   st.success('Estructura del plan válida. Revisá la cobertura del enunciado.')
+   if st.button('Aceptar plan revisado'):
+    old=st.session_state.v15_plan
+    if old is None or old['modulos']!=candidate['modulos'] or old.get('supuestos')!=candidate.get('supuestos'):
+     candidate['declarativa']=''; st.session_state.v15_plan=candidate
+     st.session_state.v15_codes={}; st.session_state.final_result=None
+    st.session_state.v15_draft=edited
+    st.rerun()
+  except (ValueError,modular.Invalid) as e: st.warning(str(e))
  p=st.session_state.v15_plan
  if p and not p.get('declarativa'):
   if st.button('2. Generar declarativa y registros'):

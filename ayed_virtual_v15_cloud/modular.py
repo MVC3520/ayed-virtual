@@ -37,13 +37,7 @@ def ask(model,prompt,status,compact=False):
 
 def plan(model,statement,status):
  prompt='PLAN BREVE. JSON {"modulos":[{"firma":"principal()","tarea":"..."}],"supuestos":"..."}. Enumerá todas las firmas Python con paréntesis y parámetros explícitos, y tareas en una frase cada una, máximo 30. No escribir código, declarativa, pruebas ni rúbrica.\n'+statement
- for attempt in range(2):
-  d=ask(model,prompt,status,compact=True)
-  try:
-   d=check_plan(d); d['declarativa']=''; return d
-  except Invalid as e:
-   if attempt: raise
-   prompt+='\nCorregí el plan anterior: '+str(e)[:600]+'. Devolvé el plan completo con firmas Python válidas.'
+ return ask(model,prompt,status,compact=True)
 
 def code_text(value, field):
  # Accept only unambiguous representations of source code, never stringify arbitrary JSON.
@@ -72,7 +66,7 @@ def normalize_signature(value):
  if not isinstance(value,str): raise Invalid('Firma no textual')
  value=value.strip()
  value=re.sub(r'^(?:def|procedimiento|función|funcion)\s+','',value,flags=re.I).rstrip(':').strip()
- if value=='principal': value='principal()'
+ if value in ('principal','main','main()'): value='principal()'
  if '(' not in value: raise Invalid(f'Firma sin parámetros explícitos: {value!r}; usar nombre() si no recibe parámetros')
  try:
   tree=ast.parse('def '+value+':\n    pass')
@@ -94,7 +88,10 @@ def check_plan(d):
   try: firma=normalize_signature(m.get('firma'))
   except Invalid as e: raise Invalid(f'Módulo {i}: {e}') from None
   names.append(firma.split('(')[0]); modules.append(dict(m,firma=firma))
- if not 2<=len(names)<=30 or len(set(names))!=len(names) or 'principal' not in names: raise Invalid('Plan incompleto o firmas duplicadas')
+ if not 2<=len(names)<=30: raise Invalid(f'Cantidad de módulos: {len(names)}; se requieren entre 2 y 30')
+ duplicates=sorted({n for n in names if names.count(n)>1})
+ if duplicates: raise Invalid('Módulos duplicados: '+', '.join(duplicates))
+ if 'principal' not in names: raise Invalid('Falta principal(): módulos recibidos: '+', '.join(names))
  if not any(m['firma']=='principal()' for m in modules): raise Invalid('principal debe carecer de parámetros')
  return dict(d,modulos=modules)
 
