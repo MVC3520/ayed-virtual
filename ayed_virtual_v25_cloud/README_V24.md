@@ -1,0 +1,3 @@
+# V24
+Subir carpeta completa, main file ayed_virtual_v24_cloud/app.py. Secrets iguales a V23.
+Importar referencias V22; si es exactamente el mismo examen, pulsar Vincular referencias V22 a ESTE examen. No vincular a otros ejercicios. Las referencias no son certificadas funcionalmente. En declarativa añadir from datetime import date si se usa date.fromisoformat. Aceptar declarativa y resolver módulos. Exportar biblioteca e historial y avance. Almacenamiento cloud local no garantizado. Historial exportable, no se restaura automáticamente. Corrección AST limitada a pertenencia de variable simple en constantes. No se ejecuta código generado. pickle requiere formato fijo comprobado; no resuelto universalmente. Pruebas locales unittest discover; no prueba API real.

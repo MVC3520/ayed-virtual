@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "reglas": [
+    {
+      "id": "NOR-001",
+      "texto": "No usar break",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-002",
+      "texto": "No usar continue",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-003",
+      "texto": "No usar while True",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-004",
+      "texto": "No usar listas dinámicas ni append, insert o pop",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-005",
+      "texto": "Usar arreglos fijos [0]*N",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-006",
+      "texto": "No usar tuplas, diccionarios ni conjuntos",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-007",
+      "texto": "Una única instrucción return al final de funciones",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-008",
+      "texto": "Procedimientos sin return",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-009",
+      "texto": "Solo principal abre y cierra archivos",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-010",
+      "texto": "No usar truncate()",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-011",
+      "texto": "pickle tiene longitud variable: comprobar todos los registros antes de acceso relativo; no rechazar altas válidas por tamaño",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-012",
+      "texto": "Contemplar archivos vacíos e inexistentes",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-013",
+      "texto": "Respetar nombres de archivos del enunciado",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-014",
+      "texto": "Respetar firmas, parámetros y dependencias",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-015",
+      "texto": "No usar enumerate()",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-016",
+      "texto": "Validar y repetir entradas incorrectas según enunciado",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-017",
+      "texto": "No inventar datos ni campos innecesarios",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-018",
+      "texto": "Coherencia entre declarativa y módulos",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-019",
+      "texto": "Verificar requisitos funcionales con casos de prueba",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-020",
+      "texto": "Compilar no demuestra corrección",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-021",
+      "texto": "No usar comprensiones ni slicing",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-022",
+      "texto": "Para máximos por categoría contar todas las categorías antes de buscar máximo",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-023",
+      "texto": "No pasar None cuando se requiere un arreglo",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-024",
+      "texto": "Aplicar recargos exactamente una vez",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-025",
+      "texto": "Para modificar un registro guardar tell antes de load y comprobar tamaño serializado antes de sobrescribir",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    },
+    {
+      "id": "NOR-026",
+      "texto": "No ejecutar código generado no confiable",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24"
+    }
+  ],
+  "historial": []
+}

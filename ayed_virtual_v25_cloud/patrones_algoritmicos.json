@@ -1,0 +1,20 @@
+{
+  "menú": "while opcion != salida; validar opción; llamar procedimientos",
+  "validación": "repetir entrada hasta cumplir condición; prever cancelación",
+  "búsqueda secuencial": "seek(0); while tell < fin and not encontrado; load",
+  "búsqueda dicotómica": "solo archivo ordenado y registros fijos verificados; ajustar inferior y superior",
+  "posicionamiento relativo": "seek(0); load; tell; verificar tamaños; seek(indice*tam)",
+  "alta": "validar unicidad; cargar campos; append físico con seek al fin",
+  "modificación": "guardar posición antes de load; verificar longitud antes de dump",
+  "ordenamiento": "intercambiar registros solo con tamaño fijo comprobado; si variable usar arreglo fijo acotado y estrategia de reescritura autorizada",
+  "corte de control": "archivo ordenado por clave; acumular grupo y emitir al cambiar",
+  "arreglo 1D": "[0]*N; índice dentro de rango",
+  "arreglo 2D": "[0]*F; inicializar cada fila [0]*C",
+  "contadores": "arreglo fijo; índice código menos mínimo; incrementar por registro válido",
+  "máximo": "contar primero todas las categorías; recorrer contadores después; definir empate",
+  "fechas": "date.fromisoformat; repetir ante ValueError o fecha fuera de rango",
+  "vinculación": "buscar clave externa; validar existencia antes de modificar",
+  "funciones": "firma exacta; un return final; procedimiento sin return",
+  "registros fijos": "no asumir tamaño fijo de pickle; comprobar cada registro; usar formato fijo acordado si requerido",
+  "archivos vacíos": "seek al fin; tell; evitar load si vacío; principal crea si corresponde"
+}
