@@ -1,0 +1,6 @@
+# AyED Virtual V9.0
+Ejecutar en PowerShell dentro de la carpeta: `python -m pip install -r requirements.txt`.
+Si la base es nueva: `$env:AYED_SETUP_TOKEN = [guid]::NewGuid().ToString()` y `Write-Host $env:AYED_SETUP_TOKEN`.
+Iniciar: `python -m streamlit run app.py --server.port 8509 --server.address 127.0.0.1`.
+Ollama debe estar activo. Modelo predeterminado qwen2.5-coder:3b.
+Banco y materiales: docente agrega ejercicios, configura pesos de rúbrica y añade PDF textual (20 MB máximo). No OCR. No ejecutar cargas documentales simultáneas. Hacer respaldo previo. La rúbrica orienta al modelo, no es nota oficial. El docente puede seleccionar modelos ya instalados para pruebas manuales; no hay comparación automática. El tutor adapta pistas según nivel y longitud de conversación, no mide dominio real. Referencias: se verifica existencia del identificador, no respaldo semántico. Las pruebas inicial/final tienen ítems distintos sobre los mismos temas, equivalencia no validada. No mezclar resultados de instrumentos V8 y V9 en un mismo estudio. Conservar V8 y comenzar una base de investigación nueva; migración manual de gestión según README_V6. No publicar en Internet sin revisión institucional.

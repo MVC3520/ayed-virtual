@@ -1,0 +1,3 @@
+# V13 Cloud — prototipo
+Conserva V12. Nueva pestaña Final práctico, solo docente: carga de DOCX/PDF/TXT, revisión manual del texto, generación JSON estructurada, diagramas SVG por módulo y ZIP. No interpreta imágenes ni ejecuta algoritmos. No se garantiza exactitud de la solución. No subir exámenes futuros reservados a Groq ni a GitHub público. Usar ejercicios históricos o ficticios. No se incluyen los exámenes adjuntos.
+Despliegue: nueva app Streamlit, main file ayed_virtual_v13_cloud/app.py; configurar Secrets como V12 con credenciales renovadas. SQLite sigue siendo temporal. Groq y Ollama disponibles; finales largos pueden superar cuota/contexto o memoria local. Revisar cada resultado. Pruebas locales: compilación y render SVG estructural; no se probó API real.

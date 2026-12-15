@@ -1,0 +1,479 @@
+{
+  "version": 4,
+  "reglas": [
+    {
+      "id": "NOR-001",
+      "texto": "No usar break",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-002",
+      "texto": "No usar continue",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-003",
+      "texto": "No usar while True",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-004",
+      "texto": "No usar listas dinámicas ni append, insert o pop",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-005",
+      "texto": "Usar arreglos fijos [0]*N",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-006",
+      "texto": "No usar tuplas, diccionarios ni conjuntos",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-007",
+      "texto": "Una única instrucción return al final de funciones",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-008",
+      "texto": "Procedimientos sin return",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-009",
+      "texto": "Solo principal abre y cierra archivos",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-010",
+      "texto": "No usar truncate()",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-011",
+      "texto": "pickle tiene longitud variable: comprobar todos los registros antes de acceso relativo; no rechazar altas válidas por tamaño",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-012",
+      "texto": "Contemplar archivos vacíos e inexistentes",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-013",
+      "texto": "Respetar nombres de archivos del enunciado",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-014",
+      "texto": "Respetar firmas, parámetros y dependencias",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-015",
+      "texto": "No usar enumerate()",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-016",
+      "texto": "Validar y repetir entradas incorrectas según enunciado",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-017",
+      "texto": "No inventar datos ni campos innecesarios",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-018",
+      "texto": "Coherencia entre declarativa y módulos",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-019",
+      "texto": "Verificar requisitos funcionales con casos de prueba",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-020",
+      "texto": "Compilar no demuestra corrección",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-021",
+      "texto": "No usar comprensiones ni slicing",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-022",
+      "texto": "Para máximos por categoría contar todas las categorías antes de buscar máximo",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-023",
+      "texto": "No pasar None cuando se requiere un arreglo",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-024",
+      "texto": "Aplicar recargos exactamente una vez",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-025",
+      "texto": "Para modificar un registro guardar tell antes de load y comprobar tamaño serializado antes de sobrescribir",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-026",
+      "texto": "No ejecutar código generado no confiable",
+      "activa": true,
+      "origen": "Criterios docentes y revisión V24",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-027",
+      "texto": "Declarar dependencias reales entre módulos",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-028",
+      "texto": "No duplicar menú entre principal y menu",
+      "activa": true,
+      "origen": "Propuesta V26, control implementado",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-029",
+      "texto": "No asumir existencia de archivos sin respaldo",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-030",
+      "texto": "Coherencia entre importaciones y módulos",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-031",
+      "texto": "Usar r+b para archivos existentes modificables",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-032",
+      "texto": "Usar w+b para crear archivos modificables",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-033",
+      "texto": "Medir primer registro con seek(0), load y tell",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-034",
+      "texto": "No crear silenciosamente archivos maestros obligatorios",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-035",
+      "texto": "Diferenciar tamaño de registro y tamaño total",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-036",
+      "texto": "Determinar EOF antes del recorrido",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-037",
+      "texto": "Reposicionar al inicio antes del recorrido",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-038",
+      "texto": "Agregar registros al final del archivo",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-039",
+      "texto": "No desplazar registros pickle sin verificar tamaños",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-040",
+      "texto": "Actualizar límites tras altas",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-041",
+      "texto": "Validar conversiones numéricas",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-042",
+      "texto": "Controlar fechas inexistentes",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "heurístico parcial V27"
+    },
+    {
+      "id": "NOR-043",
+      "texto": "Contemplar archivos vacíos",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-044",
+      "texto": "Garantizar finalización de ciclos",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-045",
+      "texto": "Sustituir break y continue por condiciones",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-046",
+      "texto": "Verificar índices de arreglos",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-047",
+      "texto": "No mover puntero con seek dentro de condición de ciclo",
+      "activa": true,
+      "origen": "Propuesta V26, control implementado",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-048",
+      "texto": "No multiplicar por cero el límite de recorrido",
+      "activa": true,
+      "origen": "Propuesta V26, control implementado",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-049",
+      "texto": "Inicializar variables antes de usar",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-050",
+      "texto": "Diferenciar código, índice y posición física",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-051",
+      "texto": "Incluir funciones exigidas",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-052",
+      "texto": "Evitar responsabilidades duplicadas",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-053",
+      "texto": "Usar capacidades máximas conocidas",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-054",
+      "texto": "Comprobar resultados de funciones",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-055",
+      "texto": "Verificar integridad referencial",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-056",
+      "texto": "Respetar transiciones de estado",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-057",
+      "texto": "Garantizar unicidad durante toda la carga",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-058",
+      "texto": "Revalidar después de autocorregir",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-059",
+      "texto": "Detectar correcciones sin progreso",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-060",
+      "texto": "No afirmar corrección funcional sin pruebas",
+      "activa": true,
+      "origen": "Propuesta V27; revisión docente",
+      "control": "control previo o revisión docente; no garantía automática"
+    },
+    {
+      "id": "NOR-061",
+      "texto": "Verificar que el límite EOF no provenga de seek(0) sin lectura.",
+      "activa": true,
+      "origen": "Regresión V27",
+      "control": "heurístico"
+    },
+    {
+      "id": "NOR-062",
+      "texto": "Detectar expresiones equivalentes al tamaño de registro en límites de recorrido.",
+      "activa": true,
+      "origen": "Regresión V27",
+      "control": "heurístico"
+    },
+    {
+      "id": "NOR-063",
+      "texto": "Rechazar código con marcadores provisionales de lógica pendiente.",
+      "activa": true,
+      "origen": "Regresión V27",
+      "control": "revisión docente"
+    },
+    {
+      "id": "NOR-064",
+      "texto": "Verificar que el informe produzca las salidas solicitadas.",
+      "activa": true,
+      "origen": "Regresión V27",
+      "control": "revisión docente"
+    },
+    {
+      "id": "NOR-065",
+      "texto": "Conservar ejemplos docentes y pruebas al migrar versiones.",
+      "activa": true,
+      "origen": "Regresión V27",
+      "control": "revisión docente"
+    },
+    {
+      "id": "NOR-066",
+      "texto": "Priorizar referencias compatibles y distinguir recuperación de generación nueva.",
+      "activa": true,
+      "origen": "Regresión V27",
+      "control": "revisión docente"
+    }
+  ],
+  "historial": [
+    {
+      "version": 2,
+      "actor": "Propuesta V26",
+      "nueva": "NOR-028, NOR-047, NOR-048; pendientes de ratificación docente"
+    },
+    {
+      "version": 3,
+      "actor": "Propuesta V27",
+      "nueva": "60 reglas; se conservan IDs V26, incluidos 047 y 048"
+    }
+  ]
+}

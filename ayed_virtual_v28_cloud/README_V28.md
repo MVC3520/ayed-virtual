@@ -1,0 +1,6 @@
+# AyED Virtual V28
+Deploy: MVC3520/ayed-virtual, main, ayed_virtual_v28_cloud/app.py. Reuse private Streamlit secrets; never commit credentials.
+
+66 rules, 18 existing patterns, V27 teacher library and failed attempts included. Known tortas profile uses reviewed plan, declarative and seven modules without API; matching is heuristic, verify exact statement and contracts. New exercises use existing hybrid generator. Static checks extend EOF/record-size variants and fixed capacity; not a general semantic verifier. Prompt selection limits rules to 8/18; textual additions are not automatically executable checks. Import backup merges new IDs as new rules; existing IDs are not overwritten. Cloud storage may reset: export backups. Rate limit remains manual retry. 
+
+Tests: python -m unittest test_v28 test_v27 test_v26. Tests execute only bundled reviewed reference with synthetic data in memory; never execute generated code. Includes sorted insertion, duplicate, price last/missing/empty, order, date retry, state change, delivery and report. No full live Streamlit/Groq test, no meteorological or unseen exam functional validation. No guarantee all historical bugs eliminated. RAR not extracted; base is available V27 source directory. 
